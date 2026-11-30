@@ -677,7 +677,11 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>swi
       const warn = (stale !== null && stale !== undefined && stale >= 7)
         ? '<span style="color:#c62828;font-weight:700">⚠ 事件数据已 ' + stale + ' 天未成功同步（沿用旧文档内容），请检查资料库文档或同步脚本</span>　'
         : '';
-      dEl.innerHTML = warn + '文档梳理区间：' + (period || '—') +
+      const failWarn = meta.doc_sync_failed
+        ? '<span style="color:#b26500;font-weight:700">⚠ 最近一次（' + (meta.doc_sync_failed_at || '—') +
+          '）拉取事件文档失败，已沿用 ' + (meta.synced_at || '上次') + ' 的文档内容，补充事件已正常更新</span>　'
+        : '';
+      dEl.innerHTML = warn + failWarn + '文档梳理区间：' + (period || '—') +
         ' ｜ 事件覆盖：' + span +
         ' ｜ 共 <b>' + tl.length + '</b> 条事件' +
         (ex ? '（含 <b>' + ex + '</b> 条人工核实补充：文档按月更新无法覆盖月中突发治理/监管级事件）' : '') +

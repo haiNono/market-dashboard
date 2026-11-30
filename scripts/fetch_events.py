@@ -574,10 +574,12 @@ def merge_extra(data):
 
     # 整体按 iso 排序（无 iso 的排最后，保持文档原序）
     data["timeline"].sort(key=lambda x: (str(x.get("iso") or "9999-99-99"), x.get("date") or ""))
-    data["meta"]["extra_count"] = added
+    data["meta"]["extra_added"] = added
+    data["meta"]["extra_count"] = sum(1 for e in data["timeline"] if e.get("src") == "extra")
     data["meta"]["extra_updated"] = extra.get("meta", {}).get("updated_at")
     data["meta"]["extra_keep_days"] = extra.get("meta", {}).get("keep_days", 14)
-    print(f"[补充事件] 合并 {added} 条人工核实事件（共 {len(data['timeline'])} 条）")
+    print(f"[补充事件] 本轮新增 {added} 条，时间线内补充事件共 {data['meta']['extra_count']} 条"
+          f"（时间线总计 {len(data['timeline'])} 条）")
     return data
 
 
@@ -588,7 +590,30 @@ def main():
     if mode == "client" and not token and "--inspect" not in args:
         print("CLIENT_MODE_NO_TOKEN: agent 环境需设置 EVENT_TOKEN 环境变量")
         return 2
-    xml = fetch_doc(token if mode == "client" else None)
+    xml = None
+    try:
+        xml = fetch_doc(token if mode == "client" else None)
+    except Exception as e:
+        # 文档侧故障（作者正在编辑/格式异常/网络）不应让整个事件页停更：
+        # 降级为「以现有 events.json 为底稿 + 仅合并补充事件」
+        print(f"[警告] 事件文档拉取失败：{type(e).__name__}: {e}")
+        if "--inspect" in args:
+            return 1
+    if xml is None:
+        out_path = os.path.join(DATA_DIR, "events.json")
+        if not os.path.exists(out_path):
+            print("[失败] 文档不可用且无历史 events.json，无法降级")
+            return 1
+        with open(out_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        data = merge_extra(data)
+        data.setdefault("meta", {})["doc_sync_failed"] = True
+        data["meta"]["doc_sync_failed_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        print(f"[降级] 沿用上次文档内容（synced_at 保持 {data['meta'].get('synced_at')}），"
+              f"已合并补充事件 -> timeline={len(data['timeline'])}")
+        return 0
     if "--inspect" in args:
         print("=== 标题结构 ===")
         for lv, h in headings(xml):
