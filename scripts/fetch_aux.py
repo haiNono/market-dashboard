@@ -58,6 +58,10 @@ def fetch_ths_sectors():
 def fetch_sw3_components():
     """申万三级成分(半导体材料/设备) + 全部二级行业成分"""
     third = ak.sw_index_third_info()
+    if third is None or third.empty:
+        # 2026-12 起数据源持续返回空表：不写 CSV，沿用上次落盘的 sw3_*.csv
+        print("申万三级行业列表为空(数据源异常)，沿用上次成分CSV", flush=True)
+        return {}
     sw3 = {}
     for label, kind, name in SECTOR_MAP:
         if kind != "sw3":
@@ -81,9 +85,32 @@ def fetch_sw3_components():
                 time.sleep(2)
     return sw3
 
+def _cached_sw2_industries():
+    """数据源空表时，从上次落盘的成分 CSV 恢复 (ind_code, ind_name) 行业映射"""
+    path = os.path.join(DATA_DIR, "sw2_components.csv")
+    if not os.path.exists(path):
+        return None
+    try:
+        df = pd.read_csv(path, encoding="utf-8-sig", dtype=str)
+        # 统一回原名，供下游 sw2[["行业代码","行业名称"]] 正常切片
+        df = df[["ind_code", "ind_name"]].drop_duplicates()
+        return df.rename(columns={"ind_code": "行业代码", "ind_name": "行业名称"})
+    except Exception as e:
+        print(f"缓存行业映射读取失败 {repr(e)[:80]}", flush=True)
+        return None
+
+
 def fetch_sw2_components():
     """申万二级全部行业成分名单 (来源: sw_index_second_info, 完整131个)"""
     sw2 = ak.sw_index_second_info()
+    if sw2 is None or sw2.empty:
+        # 2026-12 起 sw_index_second_info 持续返回空表，但 index_component_sw 仍可用：
+        # 用上次落盘的行业代码继续拉成分，避免整步退出码 1 阻塞全管道。
+        print("申万二级行业列表为空(数据源异常)，尝试从上次成分CSV恢复行业代码", flush=True)
+        sw2 = _cached_sw2_industries()
+        if sw2 is None or sw2.empty:
+            print("无可用缓存行业映射，本步返回 None 沿用上次 sw2_components.csv", flush=True)
+            return None
     sw2 = sw2[["行业代码", "行业名称"]].rename(
         columns={"行业代码": "ind_code", "行业名称": "ind_name"})
     records = []
@@ -102,6 +129,10 @@ def fetch_sw2_components():
                 time.sleep(1.5)
         if i % 20 == 0:
             print(f"申万二级成分进度 {i}/{len(sw2)}", flush=True)
+    if not records:
+        # 全部行业成分拉取失败：不覆盖上次成分数据，由调用方沿用缓存
+        print("申万二级成分记录为空，本步返回 None 沿用上次 sw2_components.csv", flush=True)
+        return None
     allc = pd.concat(records, ignore_index=True)
     allc = allc.rename(columns={"证券代码": "code"})
     allc["code"] = allc["code"].astype(str).str.zfill(6)
@@ -162,8 +193,11 @@ def run():
 
     print("=== 3. 申万二级全行业成分 ===", flush=True)
     sw2c = fetch_sw2_components()
-    sw2c.to_csv(os.path.join(DATA_DIR, "sw2_components.csv"), index=False, encoding="utf-8-sig")
-    print(f"申万二级成分总数 {len(sw2c)} 条, 行业数 {sw2c['ind_name'].nunique()}", flush=True)
+    if sw2c is None or sw2c.empty:
+        print("申万二级成分沿用上次数据(未覆盖)", flush=True)
+    else:
+        sw2c.to_csv(os.path.join(DATA_DIR, "sw2_components.csv"), index=False, encoding="utf-8-sig")
+        print(f"申万二级成分总数 {len(sw2c)} 条, 行业数 {sw2c['ind_name'].nunique()}", flush=True)
 
     print("=== 4. 期权PCR ===", flush=True)
     pcr = fetch_option_pcr()
