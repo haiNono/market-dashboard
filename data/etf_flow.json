@@ -1,153 +1,153 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "inflow": [
-  {
-   "code": "159997",
-   "name": "电子ETF天弘",
-   "price": 1.583,
-   "pct": -0.25,
-   "main_net": 0.03
-  },
-  {
-   "code": "581090",
-   "name": "价值精选主动ETF华泰柏瑞",
-   "price": 1.004,
-   "pct": -0.1,
-   "main_net": 0.03
-  },
-  {
-   "code": "512760",
-   "name": "芯片ETF国泰",
-   "price": 0.89,
-   "pct": 0.34,
-   "main_net": 0.03
-  },
-  {
-   "code": "588780",
-   "name": "科创芯片设计ETF国联安",
-   "price": 0.741,
-   "pct": 0.82,
-   "main_net": 0.03
-  },
-  {
-   "code": "589020",
-   "name": "科创半导体设备ETF鹏华",
-   "price": 0.991,
-   "pct": 0.51,
-   "main_net": 0.03
-  },
-  {
-   "code": "159583",
-   "name": "通信ETF富国",
-   "price": 1.042,
-   "pct": -1.14,
-   "main_net": 0.03
-  },
-  {
-   "code": "159309",
-   "name": "油气ETF汇添富",
-   "price": 1.286,
-   "pct": 1.02,
-   "main_net": 0.03
-  },
-  {
-   "code": "560280",
-   "name": "工程机械ETF广发",
-   "price": 1.323,
-   "pct": 0.53,
-   "main_net": 0.02
-  },
-  {
-   "code": "159647",
-   "name": "中药ETF鹏华",
-   "price": 0.894,
-   "pct": -0.89,
-   "main_net": 0.02
-  },
-  {
-   "code": "588810",
-   "name": "科创芯片ETF富国",
-   "price": 1.01,
-   "pct": 1.2,
-   "main_net": 0.02
-  }
- ],
- "outflow": [
   {
    "code": "159516",
    "name": "半导体设备ETF国泰",
-   "price": 0.579,
-   "pct": -0.17,
-   "main_net": -0.8
+   "price": 0.595,
+   "pct": 2.76,
+   "main_net": 2.09
+  },
+  {
+   "code": "159558",
+   "name": "半导体设备ETF易方达",
+   "price": 0.935,
+   "pct": 2.75,
+   "main_net": 0.95
+  },
+  {
+   "code": "510880",
+   "name": "红利ETF华泰柏瑞",
+   "price": 3.422,
+   "pct": -0.03,
+   "main_net": 0.84
+  },
+  {
+   "code": "563020",
+   "name": "红利低波ETF易方达",
+   "price": 1.208,
+   "pct": 0.25,
+   "main_net": 0.82
   },
   {
    "code": "515880",
    "name": "通信ETF国泰",
-   "price": 0.404,
-   "pct": -1.94,
-   "main_net": -0.66
+   "price": 0.409,
+   "pct": 1.24,
+   "main_net": 0.62
   },
   {
-   "code": "513630",
-   "name": "港股低波红利ETF摩根",
-   "price": 1.563,
-   "pct": -0.38,
-   "main_net": -0.65
+   "code": "512170",
+   "name": "医疗ETF华宝",
+   "price": 0.338,
+   "pct": 1.81,
+   "main_net": 0.5
   },
   {
-   "code": "159207",
-   "name": "高股息ETF广发",
-   "price": 1.218,
-   "pct": -0.73,
-   "main_net": -0.53
+   "code": "512890",
+   "name": "红利低波ETF华泰柏瑞",
+   "price": 1.245,
+   "pct": 0.4,
+   "main_net": 0.44
   },
   {
-   "code": "515450",
-   "name": "红利低波50ETF南方",
-   "price": 1.516,
-   "pct": -0.46,
-   "main_net": -0.45
+   "code": "581030",
+   "name": "质量主动ETF华夏",
+   "price": 1.015,
+   "pct": 1.5,
+   "main_net": 0.4
   },
   {
-   "code": "515080",
-   "name": "中证红利ETF招商",
-   "price": 1.557,
-   "pct": -0.57,
-   "main_net": -0.44
+   "code": "512690",
+   "name": "酒ETF鹏华",
+   "price": 0.485,
+   "pct": 2.75,
+   "main_net": 0.38
   },
   {
-   "code": "159611",
-   "name": "电力ETF广发",
-   "price": 1.021,
-   "pct": -0.78,
-   "main_net": -0.43
+   "code": "159992",
+   "name": "创新药ETF银华",
+   "price": 0.798,
+   "pct": 0.76,
+   "main_net": 0.35
+  }
+ ],
+ "outflow": [
+  {
+   "code": "589020",
+   "name": "科创半导体设备ETF鹏华",
+   "price": 1.012,
+   "pct": 2.12,
+   "main_net": -2.9
   },
   {
-   "code": "515650",
-   "name": "消费50ETF富国",
-   "price": 1.184,
-   "pct": -0.84,
-   "main_net": -0.4
+   "code": "588200",
+   "name": "科创芯片ETF嘉实",
+   "price": 0.947,
+   "pct": 0.64,
+   "main_net": -1.73
   },
   {
-   "code": "517520",
-   "name": "黄金股ETF永赢",
-   "price": 1.639,
-   "pct": -1.27,
-   "main_net": -0.39
+   "code": "159530",
+   "name": "机器人ETF易方达",
+   "price": 1.28,
+   "pct": 0.31,
+   "main_net": -0.88
   },
   {
    "code": "515050",
    "name": "通信ETF华夏",
-   "price": 0.626,
-   "pct": -2.19,
-   "main_net": -0.39
+   "price": 0.633,
+   "pct": 1.12,
+   "main_net": -0.66
+  },
+  {
+   "code": "159611",
+   "name": "电力ETF广发",
+   "price": 1.02,
+   "pct": -0.1,
+   "main_net": -0.61
+  },
+  {
+   "code": "159259",
+   "name": "成长ETF易方达",
+   "price": 0.883,
+   "pct": 1.15,
+   "main_net": -0.57
+  },
+  {
+   "code": "512040",
+   "name": "价值ETF富国",
+   "price": 1.221,
+   "pct": 0.41,
+   "main_net": -0.46
+  },
+  {
+   "code": "512480",
+   "name": "半导体ETF国联安",
+   "price": 0.835,
+   "pct": 0.97,
+   "main_net": -0.41
+  },
+  {
+   "code": "515450",
+   "name": "红利低波50ETF南方",
+   "price": 1.519,
+   "pct": 0.2,
+   "main_net": -0.4
+  },
+  {
+   "code": "515980",
+   "name": "人工智能ETF华富",
+   "price": 0.793,
+   "pct": 0.89,
+   "main_net": -0.35
   }
  ],
  "meta": {
-  "updated_at": "2026-12-09 18:37",
-  "total_etf": 1200,
-  "filtered": "主题ETF判定=全部ETF剔除宽基/固收/跨境/商品，保留852只",
+  "updated_at": "2026-12-10 18:19",
+  "total_etf": 1400,
+  "filtered": "主题ETF判定=全部ETF剔除宽基/固收/跨境/商品，保留990只",
   "source": "东财行情中心 主力净流入(f62)，当日快照"
  }
 }
