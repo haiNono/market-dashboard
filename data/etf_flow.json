@@ -1,82 +1,82 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "inflow": [
   {
-   "code": "159530",
-   "name": "机器人ETF易方达",
-   "price": 1.371,
-   "pct": 3.32,
-   "main_net": 1.54
+   "code": "159516",
+   "name": "半导体设备ETF国泰",
+   "price": 0.575,
+   "pct": 0.52,
+   "main_net": 0.57
   },
   {
-   "code": "562500",
-   "name": "机器人ETF华夏",
-   "price": 0.902,
-   "pct": 2.73,
-   "main_net": 1.32
-  },
-  {
-   "code": "515880",
-   "name": "通信ETF国泰",
-   "price": 0.421,
-   "pct": 2.93,
-   "main_net": 0.86
-  },
-  {
-   "code": "159263",
-   "name": "价值ETF易方达",
-   "price": 1.129,
-   "pct": -0.7,
-   "main_net": 0.74
-  },
-  {
-   "code": "159272",
-   "name": "机器人ETF富国",
-   "price": 0.827,
-   "pct": 3.5,
-   "main_net": 0.52
-  },
-  {
-   "code": "510880",
-   "name": "红利ETF华泰柏瑞",
-   "price": 3.449,
-   "pct": -0.12,
-   "main_net": 0.46
-  },
-  {
-   "code": "159781",
-   "name": "科创创业ETF易方达",
-   "price": 0.746,
-   "pct": 0.95,
-   "main_net": 0.4
+   "code": "516310",
+   "name": "银行ETF易方达",
+   "price": 1.483,
+   "pct": 0.54,
+   "main_net": 0.51
   },
   {
    "code": "512800",
    "name": "银行ETF华宝",
-   "price": 0.892,
+   "price": 0.894,
+   "pct": 0.56,
+   "main_net": 0.5
+  },
+  {
+   "code": "510880",
+   "name": "红利ETF华泰柏瑞",
+   "price": 3.45,
+   "pct": 0.58,
+   "main_net": 0.3
+  },
+  {
+   "code": "516010",
+   "name": "游戏ETF国泰",
+   "price": 0.893,
+   "pct": -0.89,
+   "main_net": 0.29
+  },
+  {
+   "code": "563020",
+   "name": "红利低波ETF易方达",
+   "price": 1.202,
+   "pct": 0.42,
+   "main_net": 0.28
+  },
+  {
+   "code": "159870",
+   "name": "化工ETF鹏华",
+   "price": 0.657,
+   "pct": 0.31,
+   "main_net": 0.25
+  },
+  {
+   "code": "159770",
+   "name": "机器人ETF天弘",
+   "price": 0.911,
+   "pct": -2.04,
+   "main_net": 0.2
+  },
+  {
+   "code": "512000",
+   "name": "券商ETF华宝",
+   "price": 0.458,
    "pct": 0.0,
-   "main_net": 0.37
+   "main_net": 0.17
   },
   {
-   "code": "159278",
-   "name": "机器人ETF鹏华",
-   "price": 0.969,
-   "pct": 3.09,
-   "main_net": 0.36
-  },
-  {
-   "code": "159259",
-   "name": "成长ETF易方达",
-   "price": 0.881,
-   "pct": 1.61,
-   "main_net": 0.32
+   "code": "512010",
+   "name": "医药ETF易方达",
+   "price": 0.383,
+   "pct": 0.79,
+   "main_net": 0.16
   }
  ],
  "outflow": [],
  "meta": {
-  "updated_at": "2026-12-16 18:19",
-  "total_etf": 800,
-  "filtered": "主题ETF判定=全部ETF剔除宽基/固收/跨境/商品，保留568只",
+  "updated_at": "2026-12-18 18:21",
+  "total_etf": 300,
+  "filtered": "主题ETF判定=全部ETF剔除宽基/固收/跨境/商品，保留226只",
   "source": "东财行情中心 主力净流入(f62)，当日快照"
  }
 }
