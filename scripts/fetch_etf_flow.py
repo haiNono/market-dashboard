@@ -31,20 +31,23 @@ BLACK = re.compile(
 )
 
 
-def fetch_page(pn=1, pz=100, retry=5):
-    # push2delay 为东财延迟行情端点，对频繁访问限流宽松（push2 会被短时封禁）
-    url = ("https://push2delay.eastmoney.com/api/qt/clist/get?"
-           f"fid=f62&po=1&pz={pz}&pn={pn}&np=1&fltt=2&invt=2&fs=b:MK0021"
-           "&fields=f12,f14,f2,f3,f62")
+def fetch_page(pn=1, pz=100, retry=6):
+    """多 host 轮换（东财对单端点限流严）：主端点 -> 79 镜像 -> 延迟端点。返回 (total, diff)。"""
+    hosts = ["push2.eastmoney.com", "79.push2.eastmoney.com", "push2delay.eastmoney.com"]
     for i in range(retry):
+        host = hosts[i % len(hosts)]
+        url = (f"https://{host}/api/qt/clist/get?"
+               f"fid=f62&po=1&pz={pz}&pn={pn}&np=1&fltt=2&invt=2&fs=b:MK0021"
+               "&fields=f12,f14,f2,f3,f62")
         try:
             r = requests.get(url, headers=HEADERS, timeout=25)
             if not r.text:
                 raise ValueError("empty")
             j = r.json()
-            return (j.get("data") or {}).get("diff") or []
+            d = j.get("data") or {}
+            return int(d.get("total") or 0), (d.get("diff") or [])
         except Exception:
-            time.sleep(6)
+            time.sleep(4)
     return None
 
 
@@ -70,35 +73,39 @@ def clean(items):
 
 
 def run():
-    print("[ETF资金流] 分页拉取全量ETF(f62降序, push2delay)...", flush=True)
+    print("[ETF资金流] 分页拉取全量ETF(f62降序, 多host轮换)...", flush=True)
     all_items = []
-    failed_pages = 0
+    total = 0
     pn = 1
-    while pn <= 14:  # 1301/100 = 14页
-        items = fetch_page(pn)
-        if items is None:
-            failed_pages += 1
-            print(f"[ETF资金流] 第{pn}页失败(重试5次仍不可用)", flush=True)
-            if failed_pages >= 3:
-                print("[ETF资金流] 连续失败过多，终止拉取", flush=True)
-                break
-            pn += 1
-            time.sleep(3)
-            continue
+    while pn <= 25:  # 安全上限（ETF 数量会增长，按接口 total 动态决定页数）
+        res = fetch_page(pn)
+        if res is None:
+            # 某页拿不到 → 降序分页一旦缺口，流入/流出榜都失真（截断点会落在净流入区间），
+            # 直接放弃本轮、保留上次完整数据，不写半截结果。
+            print(f"[ETF资金流] 第{pn}页失败，放弃本轮（保留上次数据）", flush=True)
+            return 0
+        total, items = res
         if not items:
             break  # 无更多数据
         all_items.extend(items)
+        if total and len(all_items) >= total:
+            break  # 已拉全
         pn += 1
         time.sleep(2)
 
-    print(f"[ETF资金流] 共拉到 {len(all_items)} 只 (失败页 {failed_pages})", flush=True)
-    if len(all_items) < 300:
-        print("[ETF资金流] 数据量不足，跳过（保留上次数据）", flush=True)
+    print(f"[ETF资金流] 共拉到 {len(all_items)} 只 (接口 total={total})", flush=True)
+    if len(all_items) < max(800, int(total * 0.9)):
+        # 全量约 1400 只；拉不足说明分页被限流截断，此时两端口径失真（降序截断会只剩净流入）
+        print(f"[ETF资金流] 数据量不足({len(all_items)}/{total})，跳过（保留上次数据）", flush=True)
         return 0
 
     c = clean(all_items)
     c_in = sorted([x for x in c if x["main_net"] > 0], key=lambda x: -x["main_net"])
     c_out = sorted([x for x in c if x["main_net"] < 0], key=lambda x: x["main_net"])
+    if len(c_in) < 10 or len(c_out) < 10:
+        # 流入/流出任一侧不足 10 条 = 样本被截断，写出去会误导（旧数据保留更安全）
+        print(f"[ETF资金流] 样本不完整(流入{len(c_in)}/流出{len(c_out)})，跳过（保留上次数据）", flush=True)
+        return 0
 
     result = {
         "date": datetime.date.today().strftime("%Y-%m-%d"),
